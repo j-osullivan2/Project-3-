@@ -16,3 +16,4 @@ function translateText(text, sourceLang, targetLang) {
     request.send();
 }
 
+

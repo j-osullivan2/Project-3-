@@ -6,15 +6,15 @@ speech to text  (MAYBE)
 -text
 
  
-translate  (FUNCTIONAL)
+translate (Numan) (FUNCTIONAL)
 -api for translate
     
 
-text to speech
+text to speech (Joe)
 -speak out the translation
 
 
-interface using html
+interface using html (Ethan)
 -box to put in text
 -box to select language from
 -box to select language to

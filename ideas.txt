@@ -1,0 +1,19 @@
+speech to text -> translate -> text to speech
+
+speech to text 
+-microphone
+-understand
+-text
+
+
+translate
+-api for translate
+
+
+text to speech
+-speak out the translation
+
+
+interface using html
+-html
+

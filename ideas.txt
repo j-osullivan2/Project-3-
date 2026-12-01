@@ -1,19 +1,22 @@
 speech to text -> translate -> text to speech
 
-speech to text 
+speech to text  (MAYBE)
 -microphone
 -understand
 -text
 
-
-translate
+ 
+translate  (FUNCTIONAL)
 -api for translate
-
+    
 
 text to speech
 -speak out the translation
 
 
 interface using html
--html
+-box to put in text
+-box to select language from
+-box to select language to
+-box for output text
 

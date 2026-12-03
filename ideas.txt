@@ -14,9 +14,20 @@ text to speech (Joe)
 -speak out the translation
 
 
-interface using html (Ethan)
+interface using html (Ethan) (Interface is done)
 -box to put in text
 -box to select language from
 -box to select language to
 -box for output text
 
+Important IDs for jsx:
+-fromLang
+-toLang
+-swapBtn
+-inputText
+-micBtn (if speech to text is used)
+-translateBtn 
+-clearBtn (For clearing out text)
+-output
+-speakBtn (For text to speech)
+-status 

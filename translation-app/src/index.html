@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Speech Translator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Speech Translator</h1>
+
+    <div class="lang-row">
+      <div>
+        <label for="fromLang">From</label>
+        <select id="fromLang">
+          <option value="auto">Detect language</option>
+          <option value="en" selected>English</option>
+          <option value="es">Spanish</option>
+          <option value="fr">French</option>
+          <option value="de">German</option>
+          <option value="it">Italian</option>
+          <option value="pt">Portuguese</option>
+          <option value="ja">Japanese</option>
+        </select>
+      </div>
+
+      <button id="swapBtn" class="icon-btn" title="Swap languages" aria-label="Swap languages">&#8644;</button>
+
+      <div>
+        <label for="toLang">To</label>
+        <select id="toLang">
+          <option value="en">English</option>
+          <option value="es" selected>Spanish</option>
+          <option value="fr">French</option>
+          <option value="de">German</option>
+          <option value="it">Italian</option>
+          <option value="pt">Portuguese</option>
+          <option value="ja">Japanese</option>
+        </select>
+      </div>
+    </div>
+
+    <label for="inputText">Text to translate</label>
+    <textarea id="inputText" placeholder="Type here or press Microphone..."></textarea>
+
+    <div class="btn-row">
+      <button id="micBtn">&#127908; Microphone</button>
+      <button id="translateBtn" class="primary">Translate</button>
+      <button id="clearBtn" class="secondary">Clear</button>
+    </div>
+
+    <label for="output">Translation</label>
+    <div id="output" aria-live="polite"></div>
+
+    <div class="btn-row">
+      <button id="speakBtn" class="good">&#128266; Speak</button>
+    </div>
+
+    <p id="status"></p>
+  </main>
+
+  <script src="translate.js"></script>
+  <script src="App.jsx"></script>
+</body>
+</html>

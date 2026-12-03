@@ -5,6 +5,10 @@ export async function translateText(text, from, to) {
     const res = await fetch(url)
     const data = await res.json()
     return data.data.translations[0].translatedText
+    
 }
 
-
+// for testing the function (run node translate.js in terminal)
+translateText('Hello, how are you?', 'en', 'es')
+    .then((result) => console.log(result))
+    .catch((err) => console.error(err.message));

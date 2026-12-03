@@ -14,7 +14,6 @@
       <div>
         <label for="fromLang">From</label>
         <select id="fromLang">
-          <option value="auto">Detect language</option>
           <option value="en" selected>English</option>
           <option value="es">Spanish</option>
           <option value="fr">French</option>
@@ -22,6 +21,7 @@
           <option value="it">Italian</option>
           <option value="pt">Portuguese</option>
           <option value="ja">Japanese</option>
+          <option value="tr">Turkish</option>
         </select>
       </div>
 
@@ -37,6 +37,7 @@
           <option value="it">Italian</option>
           <option value="pt">Portuguese</option>
           <option value="ja">Japanese</option>
+          <option value="tr">Turkish</option>
         </select>
       </div>
     </div>
@@ -60,7 +61,42 @@
     <p id="status"></p>
   </main>
 
-  <script src="translate.js"></script>
-  <script src="App.jsx"></script>
+  <script type="module">
+    import { translateText } from '/src/translate.js'
+
+    const fromLang = document.getElementById('fromLang')
+    const toLang = document.getElementById('toLang')
+    const inputText = document.getElementById('inputText')
+    const output = document.getElementById('output')
+    const status = document.getElementById('status')
+
+    document.getElementById('translateBtn').addEventListener('click', async () => {
+      const text = inputText.value.trim()
+      if (!text) return
+
+      status.textContent = 'Translating...'
+      try {
+        const result = await translateText(text, fromLang.value, toLang.value)
+        output.textContent = result
+        status.textContent = ''
+      } catch (err) {
+        console.error(err)
+        status.textContent = 'Translation failed.'
+      }
+    })
+
+    document.getElementById('clearBtn').addEventListener('click', () => {
+      inputText.value = ''
+      output.textContent = ''
+      status.textContent = ''
+    })
+
+    document.getElementById('swapBtn').addEventListener('click', () => {
+      if (fromLang.value === 'auto') return
+      const temp = fromLang.value
+      fromLang.value = toLang.value
+      toLang.value = temp
+    })
+  </script>
 </body>
 </html>

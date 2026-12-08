@@ -79,10 +79,11 @@
 
   document.getElementById('speakBtn').addEventListener('click', () => {
     const text = document.getElementById('output').textContent
-    console.log('text:', text, 'voice:', voiceCodes[toLang.value])
-     if (!text.trim()) return
+    const lang = output.dataset.lang
+    console.log('text:', text, 'voice:', voiceCodes[lang])
+     if (!text.trim() || !lang) return
 
-    speak(text, voiceCodes[toLang.value])
+    speak(text, voiceCodes[lang])
     
   })
 </script>
@@ -104,6 +105,7 @@
       try {
         const result = await translateText(text, fromLang.value, toLang.value)
         output.textContent = result
+        output.dataset.lang = toLang.value
         status.textContent = ''
       } catch (err) {
         console.error(err)

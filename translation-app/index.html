@@ -90,6 +90,7 @@
 
   <script type="module">
     import { translateText } from '/src/translate.js'
+    import { listen } from '/src/speechToText.js'
 
     const fromLang = document.getElementById('fromLang')
     const toLang = document.getElementById('toLang')
@@ -97,6 +98,7 @@
     const output = document.getElementById('output')
     const status = document.getElementById('status')
 
+    // translate button click event
     document.getElementById('translateBtn').addEventListener('click', async () => {
       const text = inputText.value.trim()
       if (!text) return
@@ -113,12 +115,33 @@
       }
     })
 
+    // microphone button click event
+    let rec = null
+    document.getElementById('micBtn').addEventListener('click', () => {
+    
+      if (rec) {
+        rec.stop()
+        rec = null
+        status.textContent = ''
+        return
+      }
+
+      status.textContent = 'Listening...'
+      rec = listen(fromLang.value, (text) => {
+        inputText.value = text
+        rec = null
+        status.textContent = ''
+      })
+  
+    })
+    // clear button click event
     document.getElementById('clearBtn').addEventListener('click', () => {
       inputText.value = ''
       output.textContent = ''
       status.textContent = ''
     })
 
+    // swap button click event
     document.getElementById('swapBtn').addEventListener('click', () => {
       if (fromLang.value === 'auto') return
       const temp = fromLang.value
